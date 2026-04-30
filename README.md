@@ -1,36 +1,139 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SATPrep AI
+
+Premium AI-powered SAT preparation web application built with Next.js 16, React, Tailwind CSS v4, and Firebase.
+
+![SATPrep AI](https://img.shields.io/badge/SAT-Prep%20AI-6366f1?style=for-the-badge)
+
+## Features
+
+- **AI Question Solver** — Paste any SAT question and get instant, step-by-step solutions
+- **AI Tutor Chat** — Chat with a personal AI tutor for explanations and strategy
+- **Smart Practice** — Adaptive practice sessions for Math, Reading, and Writing
+- **Timed Mock Tests** — Full-length practice tests with realistic timing and scoring
+- **Vocabulary Builder** — Master SAT vocabulary with smart flashcards
+- **Performance Analytics** — Detailed charts and insights into your progress
+- **Daily Study Plans** — AI-generated personalized study plans
+- **Weakness Detection** — Automatically identifies weak topics with recommendations
+- **Smart Revision** — AI-curated review sessions targeting weak areas
+- **User Authentication** — Email/password and Google login via Firebase Auth
+- **PWA Support** — Installable as a mobile app with offline basics
+- **Premium Dark Theme** — Clean, minimal, glassmorphism-inspired UI
+
+## Tech Stack
+
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router, Turbopack)
+- **UI**: [React 19](https://react.dev/), [Tailwind CSS v4](https://tailwindcss.com/)
+- **Auth**: [Firebase Auth](https://firebase.google.com/docs/auth) (Email + Google)
+- **Database**: [Cloud Firestore](https://firebase.google.com/docs/firestore)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Language**: TypeScript
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20.9+
+- npm or pnpm
+- Firebase project (for auth)
+- OpenAI API key (optional, for AI features)
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/Jithu248/satprep-ai.git
+cd satprep-ai
+
+# Install dependencies
+npm install
+
+# Copy environment variables
+cp .env.example .env.local
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a `.env.local` file with your Firebase and OpenAI credentials:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+OPENAI_API_KEY=your_openai_api_key
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                    # Next.js App Router pages
+│   ├── (app)/              # Authenticated pages (shared sidebar layout)
+│   │   ├── dashboard/      # Student dashboard
+│   │   ├── practice/       # Practice sections (math, reading, writing)
+│   │   ├── mock-test/      # Timed mock tests
+│   │   ├── ai-solver/      # AI question solver
+│   │   ├── ai-tutor/       # AI chat tutor
+│   │   ├── vocabulary/     # Flashcards
+│   │   ├── analytics/      # Performance analytics
+│   │   ├── settings/       # User settings
+│   │   ├── study-plan/     # Daily study plans
+│   │   └── revision/       # Smart revision
+│   ├── login/              # Login page
+│   ├── signup/             # Signup page
+│   └── page.tsx            # Landing page
+├── components/             # Reusable React components
+│   ├── layout/             # Sidebar, Navbar
+│   ├── practice/           # Question cards
+│   └── ui/                 # Shared UI components
+├── context/                # React context providers (Auth)
+├── data/                   # Sample questions, vocabulary, analytics
+├── hooks/                  # Custom React hooks
+├── lib/                    # Firebase config, utilities
+├── types/                  # TypeScript type definitions
+└── utils/                  # Helper functions
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Vercel (Recommended)
 
-## Deploy on Vercel
+1. Push to GitHub
+2. Import project in [Vercel](https://vercel.com)
+3. Add environment variables
+4. Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build  # Verify build passes locally
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Pages
+
+| Page | Route | Description |
+|------|-------|-------------|
+| Landing | `/` | Premium hero section with features, testimonials, pricing |
+| Login | `/login` | Email/password and Google authentication |
+| Signup | `/signup` | New account creation |
+| Dashboard | `/dashboard` | Progress overview, quick actions, section stats |
+| Practice | `/practice` | Choose Math, Reading, or Writing practice |
+| Math Practice | `/practice/math` | Interactive math questions with explanations |
+| Reading Practice | `/practice/reading` | Comprehension and analysis questions |
+| Writing Practice | `/practice/writing` | Grammar and writing questions |
+| Mock Test | `/mock-test` | Full-length timed SAT practice test |
+| AI Solver | `/ai-solver` | Paste questions for AI-powered solutions |
+| AI Tutor | `/ai-tutor` | Chat with AI tutor for SAT help |
+| Vocabulary | `/vocabulary` | Flashcard-based vocabulary builder |
+| Analytics | `/analytics` | Charts, scores, weakness detection |
+| Study Plan | `/study-plan` | AI-generated daily study schedule |
+| Revision | `/revision` | Smart review targeting weak areas |
+| Settings | `/settings` | Profile, notifications, API keys, privacy |
+
+## License
+
+MIT
